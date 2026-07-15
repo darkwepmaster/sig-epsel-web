@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Reclamo - EPSEL S.A.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fff;
+        }
+        .header {
+            background-color: #005bb5;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1a437a;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn {
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-green { background-color: #10b981; }
+        .btn-green:hover { background-color: #059669; }
+        .btn-gray { background-color: #6b7280; }
+        .btn-gray:hover { background-color: #4b5563; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <img src="/img/logo.png?v=2" alt="Logo" style="width: 30px;">
+    EPSEL S.A. - REGISTRO DE RECLAMO
+</div>
+
+<div class="container">
+    <h2>Registrar Ticket de<br>Incidencia Operativa</h2>
+    
+    <form id="reclamoForm">
+        <div class="form-group">
+            <label>N° Suministro</label>
+            <input type="text" id="suministro" placeholder="Ingresar N° Suministro">
+        </div>
+        
+        <div class="form-group">
+            <label>DNI Abonado</label>
+            <input type="text" id="dni" placeholder="Ingresar DNI">
+        </div>
+        
+        <div class="form-group">
+            <label>Dirección del Incidente</label>
+            <input type="text" id="direccion" placeholder="Ingresar dirección exacta">
+        </div>
+        
+        <div class="form-group">
+            <label>Tipo de Emergencia Operativa</label>
+            <select id="tipoEmergencia" onchange="validarEmergencia()">
+                <option value="">Seleccionar tipo de emergencia</option>
+                <option value="Colapso de Desagüe">Colapso de Desagüe</option>
+                <option value="Rotura de Tubería">Rotura de Tubería</option>
+                <option value="Falta de Agua">Falta de Agua</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Descripción del Incidente</label>
+            <textarea id="descripcion" placeholder="Describir detalles de la situación"></textarea>
+        </div>
+        
+        <div class="action-buttons">
+            <button type="submit" class="btn btn-green">➔ Guardar y Generar Ticket</button>
+            <button type="button" class="btn btn-gray" onclick="cancelar()">X Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function validarEmergencia() {
+        const val = document.getElementById('tipoEmergencia').value;
+        if(val !== "") {
+            alert("Prioridad seleccionada, sera atendida pronto!!");
+        }
+    }
+    
+    function cancelar() {
+        alert("Tiket cancelado, ingrese los datos correspondientemente de nuevo para que sea valido nuevamente!!!");
+        document.getElementById('reclamoForm').reset();
+    }
+
+    document.getElementById('reclamoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const suministro = document.getElementById('suministro').value;
+        const dni = document.getElementById('dni').value;
+        
+        if (suministro === "") {
+            alert("Suministro no valido, ingrese nuevamente!!");
+            return;
+        }
+        
+        if (dni === "") {
+            alert("Dni no reconocido, ingrese nuevamente.");
+            return;
+        }
+        
+        alert("Tiket Enviado correctamente, a prioridad de ser atendido!!");
+        
+        // Simular envío exitoso limpiando el form y enviando a inicio
+        setTimeout(() => {
+            window.location.href = '/menu';
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>

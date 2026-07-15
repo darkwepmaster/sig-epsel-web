@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sig-epsel
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SGID_DB_URL
+        sync: false
+      - key: SGID_DB_USER
+        sync: false
+      - key: SGID_DB_PASSWORD
+        sync: false

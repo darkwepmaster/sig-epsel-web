@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Operativo - EPSEL S.A.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fff;
+        }
+        .header {
+            background-color: #005bb5;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .container {
+            padding: 20px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .kpi-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .kpi-box {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .kpi-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+        }
+        .kpi-box .number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .bg-blue { background-color: #3b82f6; }
+        .bg-orange { background-color: #f59e0b; }
+        .bg-green { background-color: #10b981; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            font-weight: bold;
+            color: #333;
+        }
+        .progress-container {
+            background-color: #e5e7eb;
+            border-radius: 10px;
+            height: 20px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+        }
+        .progress-bar {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .progress-blue { background-color: #3b82f6; }
+        .progress-green { background-color: #10b981; }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            align-items: center;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="/img/logo.png?v=2" alt="Logo" style="width: 30px;">
+        EPSEL S.A. - PANEL OPERATIVO
+    </div>
+    <div style="cursor: pointer; font-size: 20px;" onclick="window.location.href='/menu'" title="Cerrar">✕</div>
+</div>
+
+<div class="container">
+    <h2>Dashboard Operativo - Supervisor</h2>
+    
+    <div class="kpi-container">
+        <div class="kpi-box bg-blue">
+            <h4>Reclamos<br>Pendientes</h4>
+            <div class="number">14</div>
+        </div>
+        <div class="kpi-box bg-orange">
+            <h4>Órdenes en<br>Proceso</h4>
+            <div class="number">08</div>
+        </div>
+        <div class="kpi-box bg-green">
+            <h4>Trabajos<br>Completados</h4>
+            <div class="number">29</div>
+        </div>
+    </div>
+    
+    <h3>Gantt de Cuadrillas - Avance Técnico</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID Cuadrilla</th>
+                <th>Zona</th>
+                <th>Progreso Físico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr onclick="mostrarMensajeZona('Chiclayo Centro', 75)" style="cursor: pointer;">
+                <td>Cuad-01<br><small>(Operarios Saneamiento)</small></td>
+                <td>Chiclayo Centro</td>
+                <td>
+                    <div class="progress-container">
+                        <div class="progress-bar progress-blue" style="width: 75%;">75%</div>
+                    </div>
+                </td>
+            </tr>
+            <tr onclick="mostrarMensajeZona('José Leonardo Ortiz', 40)" style="cursor: pointer;">
+                <td>Cuad-02<br><small>(Mantenimiento Redes)</small></td>
+                <td>José Leonardo Ortiz</td>
+                <td>
+                    <div class="progress-container">
+                        <div class="progress-bar progress-blue" style="width: 40%;">40%</div>
+                    </div>
+                </td>
+            </tr>
+            <tr onclick="mostrarMensajeZona('La Victoria', 100)" style="cursor: pointer;">
+                <td>Cuad-03<br><small>(Emergencias Agua)</small></td>
+                <td>La Victoria</td>
+                <td>
+                    <div class="progress-container">
+                        <div class="progress-bar progress-green" style="width: 100%;">100%</div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="action-buttons">
+        <div class="btn-row">
+            <button class="btn" id="btnEditar" onclick="editar()">Editar</button>
+            <button class="btn" onclick="siguiente()">Siguiente</button>
+        </div>
+        <button class="btn" onclick="cancelar()">Cancelar</button>
+    </div>
+</div>
+
+<script>
+    let isEditing = false;
+
+    function mostrarMensajeZona(zona, progreso) {
+        if(!isEditing) {
+            if (progreso === 100) {
+                alert("Progreso completado, a sido atendido y supervisado correctamente!!!");
+            } else {
+                alert("Zona en progreso, sera atendida pronto!!!");
+            }
+        }
+    }
+    
+    function editar() {
+        const role = localStorage.getItem('userRole');
+        if (role === 'usuario') {
+            alert("Acceso denegado: No tienes permisos para editar en este módulo.");
+            return;
+        }
+        
+        const tds = document.querySelectorAll('tbody td');
+        const btnEditar = document.getElementById('btnEditar');
+        
+        if(!isEditing) {
+            isEditing = true;
+            btnEditar.innerText = "Guardar";
+            btnEditar.style.backgroundColor = "#10b981"; // green
+            
+            tds.forEach(td => {
+                if(!td.querySelector('.progress-container')) {
+                    td.setAttribute('contenteditable', 'true');
+                    td.style.backgroundColor = '#f0f8ff';
+                    td.style.border = '1px solid #007bff';
+                }
+            });
+            alert("Modo edición activado. Ahora puedes modificar los textos de la tabla directamente dándole clic.");
+        } else {
+            // Guardar cambios
+            isEditing = false;
+            btnEditar.innerText = "Editar";
+            btnEditar.style.backgroundColor = ""; // reset
+            
+            tds.forEach(td => {
+                td.removeAttribute('contenteditable');
+                td.style.backgroundColor = '';
+                td.style.border = '';
+                td.style.borderBottom = '1px solid #ddd';
+            });
+            alert("Editado correctamente!!");
+        }
+    }
+    
+    function siguiente() {
+        alert("Cuadrilla ingresada !!! / Cargando siguientes registros...");
+    }
+    
+    function cancelar() {
+        if(isEditing) {
+            isEditing = false;
+            const btnEditar = document.getElementById('btnEditar');
+            btnEditar.innerText = "Editar";
+            btnEditar.style.backgroundColor = "";
+            
+            const tds = document.querySelectorAll('tbody td');
+            tds.forEach(td => {
+                td.removeAttribute('contenteditable');
+                td.style.backgroundColor = '';
+                td.style.border = '';
+                td.style.borderBottom = '1px solid #ddd';
+            });
+            alert("Modo edición cancelado. Los campos ya no son editables.");
+        } else {
+            alert("No hay nada que cancelar, no estás en modo edición.");
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGID-EPSEL | Inicio</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/img/logo.png?v=2" alt="Logo EPSEL" style="height: 40px; border-radius: 4px;">
+            <span>SGID-EPSEL</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/registro">Registrar Incidencia</a>
+            <a href="/supervisor">Panel Supervisor</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero">
+            <h1>Sistema de Gestión de Incidencias Operativas</h1>
+            <p>Plataforma oficial de EPSEL S.A. para el reporte y seguimiento de incidencias, colapsos y roturas en la red de saneamiento.</p>
+        </header>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card" style="text-align: center;">
+                <h3>Soy Abonado</h3>
+                <p style="margin: 1rem 0; color: #5e6c84;">Reporte un colapso en la red matriz o rotura de tubería de forma rápida y sencilla.</p>
+                <a href="/registro" class="btn">Generar Ticket de Atención</a>
+            </div>
+            
+            <div class="card" style="text-align: center;">
+                <h3>Consulta de Trazabilidad</h3>
+                <p style="margin: 1rem 0; color: #5e6c84;">Haga seguimiento al estado de su incidencia ingresando su número de ticket.</p>
+                <div class="search-box">
+                    <input type="text" placeholder="1223" style="font-size:16px;">
+                    <button class="btn btn-primary" onclick="alert('Ticket encontrado. Estado: En proceso de atención. ¡Pronto estará solucionado!')">Consultar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+</html>

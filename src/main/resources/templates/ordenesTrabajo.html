@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de Trabajo - EPSEL S.A.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fff;
+        }
+        .header {
+            background-color: #005bb5;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .container {
+            padding: 20px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1a437a;
+            font-size: 24px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            font-weight: bold;
+            color: #333;
+        }
+        .pill {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+        .pill-pending { background-color: #9ca3af; }
+        .pill-asignado { background-color: #3b82f6; }
+        .pill-completado { background-color: #10b981; }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: 2px solid #0056b3;
+            border-radius: 20px;
+            padding: 8px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="/img/logo.png?v=2" alt="Logo" style="width: 30px;">
+        EPSEL S.A. - ÓRDENES DE TRABAJO
+    </div>
+    <div style="cursor: pointer; font-size: 20px;" onclick="window.location.href='/menu'" title="Cerrar">✕</div>
+</div>
+
+<div class="container">
+    <h2>Seguimiento de Órdenes<br>Técnicas</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Código<br>OT</th>
+                <th>N°<br>Reclamo</th>
+                <th onclick="mensajeFecha()" style="cursor: pointer;">Fecha<br>Emisión</th>
+                <th>Estado</th>
+                <th onclick="mensajeCuadrilla()" style="cursor: pointer;">Cuadrilla</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>OT-001</td>
+                <td>R-102030</td>
+                <td>12/03/24</td>
+                <td><span class="pill pill-pending" onclick="mensajeAsignacion()">Pending</span></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>OT-002</td>
+                <td>R-102028</td>
+                <td>11/03/24</td>
+                <td><span class="pill pill-asignado" onclick="mensajeAsignacion()">Asignado</span></td>
+                <td>Cuad-01</td>
+            </tr>
+            <tr>
+                <td>OT-003</td>
+                <td>R-102027</td>
+                <td>10/03/24</td>
+                <td><span class="pill pill-asignado" onclick="mensajeAsignacion()">Asignado</span></td>
+                <td>Cuad-02</td>
+            </tr>
+            <tr>
+                <td>OT-004</td>
+                <td>R-102025</td>
+                <td>10/03/24</td>
+                <td><span class="pill pill-completado" onclick="mensajeAsignacion()">Completado</span></td>
+                <td>Cuad-03</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="action-buttons">
+        <div class="btn-row">
+            <button class="btn" id="btnEditar" onclick="editar()">Editar</button>
+            <button class="btn" onclick="siguiente()">Siguiente</button>
+        </div>
+        <button class="btn" onclick="cancelar()">Cancelar</button>
+    </div>
+</div>
+
+<script>
+    let isEditing = false;
+
+    function mensajeCuadrilla() {
+        alert("Cuadrilla nro....; por favor espere su turno!!");
+    }
+    
+    function mensajeFecha() {
+        if(confirm("La fecha ha sido modificada y validada, desea continuar!?")) {
+            // ok
+        }
+    }
+    
+    function mensajeAsignacion() {
+        if(confirm("Estado asignado,confirme si desea continuar o cancele para seleccionar otro estado")) {
+            // ok
+        }
+    }
+    
+    function editar() {
+        const role = localStorage.getItem('userRole');
+        if (role === 'usuario') {
+            alert("Acceso denegado: No tienes permisos para editar en este módulo.");
+            return;
+        }
+        
+        const tds = document.querySelectorAll('tbody td');
+        const btnEditar = document.getElementById('btnEditar');
+        
+        if(!isEditing) {
+            isEditing = true;
+            btnEditar.innerText = "Guardar";
+            btnEditar.style.backgroundColor = "#10b981"; // green
+            
+            tds.forEach(td => {
+                if(!td.querySelector('.pill')) {
+                    td.setAttribute('contenteditable', 'true');
+                    td.style.backgroundColor = '#f0f8ff';
+                    td.style.border = '1px solid #007bff';
+                }
+            });
+            alert("Modo edición activado. Ahora puedes modificar los textos de la tabla directamente dándole clic.");
+        } else {
+            // Guardar cambios
+            isEditing = false;
+            btnEditar.innerText = "Editar";
+            btnEditar.style.backgroundColor = ""; // reset
+            
+            tds.forEach(td => {
+                td.removeAttribute('contenteditable');
+                td.style.backgroundColor = '';
+                td.style.border = '';
+                td.style.borderBottom = '1px solid #ddd';
+            });
+            alert("Editado correctamente!!");
+        }
+    }
+    
+    function siguiente() {
+        alert("Cargando página siguiente de la tabla de órdenes...");
+    }
+    
+    function cancelar() {
+        if(isEditing) {
+            isEditing = false;
+            const btnEditar = document.getElementById('btnEditar');
+            btnEditar.innerText = "Editar";
+            btnEditar.style.backgroundColor = "";
+            
+            const tds = document.querySelectorAll('tbody td');
+            tds.forEach(td => {
+                td.removeAttribute('contenteditable');
+                td.style.backgroundColor = '';
+                td.style.border = '';
+                td.style.borderBottom = '1px solid #ddd';
+            });
+            alert("Modo edición cancelado. Los campos ya no son editables.");
+        } else {
+            alert("No hay nada que cancelar, no estás en modo edición.");
+        }
+    }
+</script>
+
+</body>
+</html>
